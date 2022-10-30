@@ -42,6 +42,7 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`ThreadsServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/relations.py#L84) | `^/_matrix/client/v1/rooms/.*/threads$` |
 | | | ⬆️ <sub>^/_matrix/client/v1/rooms/(?P<room_id>[^/]\*)/threads</sub> |
 | | [`LoginRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login.py#L73) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/login$` |
+| | [`LoginTokenRequestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login_token_request.py#L30) | ⬆️ <sub>^/_matrix/client/unstable/org.matrix.msc3882/login/token$</sub> |
 | <sub>*Note: no 'api/v1' in source*</sub> | [`ThreepidRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L569) | `^/_matrix/client/(r0\|v3\|unstable)/account/3pid$` |
 | | | <sub>* Are these(3pid) all deprecated or just this one? See comment [here](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L587)*</sub>
 | <sub>*Note: no 'api/v1' in source*</sub> | [`EmailThreepidRequestTokenRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L322) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/account/3pid/email/requestToken$</sub> |
@@ -146,6 +147,11 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`OneTimeKeyServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/keys.py#L225) | `^/_matrix/client/(r0\|v3\|unstable)/keys/claim$` |
 | | [`SigningKeyUploadServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/keys.py#L259) | `^/_matrix/client/(v3\|unstable)/keys/device_signing/upload$` |
 | | [`SignaturesUploadServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/keys.py#L297) | `^/_matrix/client/(r0\|v3\|unstable)/keys/signatures/upload$` |
+| | [`KnockRoomAliasServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/knock.py#L39) | `^/_matrix/client/(r0\|v3\|unstable)/knock` |
+| | | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/knock/(?P<room_identifier>[^/]*)</sub> |
+| | [`LogoutRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/logout.py#L30) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/logout$` |
+| | [`LogoutAllRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/logout.py#L55) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/logout/all$` |
+| | [`UserMutualRoomsServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/mutual_rooms.py#L31) | `^/_matrix/client/unstable/uk.half-shot.msc2666/user/mutual_rooms/(?P<user_id>[^/]*)` |
 | | [``]() | `` |
 | | [``]() | `` |
 | | [``]() | `` |
