@@ -16,15 +16,21 @@
 | | [`UnquarantineMediaByID`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L125) | ⬆️ <sub>^/_synapse/admin/v1/media/unquarantine/.\*$</sub> |
 | | [`ProtectMediaByID`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L151) | ⬆️ <sub>^/_synapse/admin/v1/media/protect/.\*$</sub> |
 | | [`UnprotectMediaByID`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L173) | ⬆️ <sub>^/_synapse/admin/v1/media/unprotect/.\*$</sub> |
-| synchrotron | | ^/_matrix/client/(v2_alpha\|r0\|v3)/sync$ |
-| | | ^/_matrix/client/(api/v1\|v2_alpha\|r0\|v3)/events$ |
-| | | ^/_matrix/client/(api/v1\|r0\|v3)/initialSync$ |
+| synchrotron | [`SyncRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/sync.py#L52)| `^/_matrix/client/(v2_alpha\|r0\|v3)/sync$` |
+| | [`EventStreamRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/events.py#L33)| `^/_matrix/client/(api/v1\|v2_alpha\|r0\|v3)/events$` |
+| | [`EventRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/events.py#L78) | ⬆️ <sub>^/_matrix/client/(api/v1\|v2_alpha\|r0\|v3)/events/(?P<event_id>[^/]*)$</sub> |
+| | [`InitialSyncRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/initial_sync.py#L29) | `^/_matrix/client/(api/v1\|r0\|v3)/initialSync$` |
 | | | ^/_matrix/client/(api/v1\|r0\|v3)/rooms/[^/]+/initialSync$ |
 | client_reader | | ^/_matrix/client/(api/v1\|r0\|v3|unstable)/publicRooms$ |
-| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/joined_members$ |
+| | [`JoinedRoomMemberListRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L610) | *Deprecated: `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/joined_members$`* |
+| | | *Deprecated: ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/joined_members$</sub>* |
+| | | Use: /members?membership=join? instead |
 | | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/context/.\*$ |
-| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/members$ |
-| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/state$ |
+| | [`RoomMemberListRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L555) | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/members$ |
+| | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]*)/members$</sub> |
+| | [`RoomStateEventRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L173) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/state$` |
+| | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/state/(?P<event_type>[^/]\*)$</sub> |
+| | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/state/(?P<event_type>[^/]\*)/(?P<state_key>[^/]\*)$</sub> |
 | | | ^/_matrix/client/v1/rooms/.\*/hierarchy$ |
 | | | ^/_matrix/client/(v1\|unstable)/rooms/.\*/relations/ |
 | | | ^/_matrix/client/v1/rooms/.\*/threads$ |
@@ -40,6 +46,22 @@
 | | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/joined_rooms |
 | | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable/.\*)/rooms/.\*/aliases |
 | | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/search |
+| event_creator | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/redact |
+| | [`RoomSendEventRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L316) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/send` |
+| | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/send/(?P<event_type>[^/]\*)</sub>
+| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/(join\|invite\|leave\|ban\|unban\|kick)$ |
+| | [`JoinRoomAliasServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L379)| ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/join/ |
+| | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/join/(?P<room_identifier>[^/]\*)</sub>
+| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/profile/ |
+| | | ^/_matrix/client/(v1\|unstable/org.matrix.msc2716)/rooms/.\*/batch_send |
+| frontend_proxy | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/keys/upload |
+| account_data | | ^/_matrix/client/(r0\|v3\|unstable)/.\*/tags |
+| | | ^/_matrix/client/(r0\|v3\|unstable)/.\*/account_data |
+| presence | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/presence/ |
+| receipts | | ^/_matrix/client/(r0\|v3\|unstable)/rooms/.\*/receipt |
+| | | ^/_matrix/client/(r0\|v3\|unstable)/rooms/.\*/read_markers |
+| to_device | | ^/_matrix/client/(r0\|v3\|unstable)/sendToDevice/ |
+| typing | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/typing |
 | federation_reader | | ^/_matrix/federation/(v1\|v2)/event/ |
 | | | ^/_matrix/federation/(v1\|v2)/state/ |
 | | | ^/_matrix/federation/(v1\|v2)/state_ids/ |
@@ -59,17 +81,5 @@
 | | | ^/_matrix/federation/(v1\|v2)/get_groups_publicised$ |
 | | | ^/_matrix/key/v2/query |
 | federation_inbound | | ^/_matrix/federation/(v1\|v2)/send/ |
-| event_creator | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/redact |
-| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/send |
-| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/(join\|invite\|leave\|ban\|unban\|kick)$ |
-| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/join/ |
-| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/profile/ |
-| | | ^/_matrix/client/(v1\|unstable/org.matrix.msc2716)/rooms/.\*/batch_send |
-| frontend_proxy | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/keys/upload |
-| account_data | | ^/_matrix/client/(r0\|v3\|unstable)/.\*/tags |
-| | | ^/_matrix/client/(r0\|v3\|unstable)/.\*/account_data |
-| presence | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/presence/ |
-| receipts | | ^/_matrix/client/(r0\|v3\|unstable)/rooms/.\*/receipt |
-| | | ^/_matrix/client/(r0\|v3\|unstable)/rooms/.\*/read_markers |
-| to_device | | ^/_matrix/client/(r0\|v3\|unstable)/sendToDevice/ |
-| typing | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.\*/typing |
+| master | [`RoomCreateRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L140) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/createRoom` |
+| master | [`PublicRoomListRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L437) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/publicRooms$` |
