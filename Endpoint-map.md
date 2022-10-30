@@ -72,10 +72,13 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`RoomSendEventRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L316) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/send` |
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/send/(?P<event_type>[^/]\*)</sub>
 | | [`RoomMembershipRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L925) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/(join\|invite\|leave\|ban\|unban\|kick)$` |
-| | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/(?P<membership_action>join|invite|leave|ban|unban|kick)</sub> |
+| | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/(?P<membership_action>join\|invite\|leave\|ban\|unban\|kick)</sub> |
 | | [`JoinRoomAliasServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L379)| `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/join/` |
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/join/(?P<room_id>[^/]\*)</sub>
-| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/profile/ |
+| | | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/profile/` |
+| | [`ProfileRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/profile.py#L143) | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/profile/(?P<user_id>[^/]\*)</sub> |
+| | [`ProfileDisplaynameRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/profile.py#L30) | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/profile/(?P<user_id>[^/]\*)/displayname</sub> |
+| | [`ProfileAvatarURLRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/profile.py#L87) | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/profile/(?P<user_id>[^/]\*)/avatar_url</sub> |
 | | | ^/_matrix/client/(v1\|unstable/org.matrix.msc2716)/rooms/.\*/batch_send |
 | frontend_proxy | [`KeyUploadServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/app/generic_worker.py#L132) | `^/_matrix/client/(r0\|v3\|unstable)/keys/upload` |
 | <sub>*Note: no 'api/v1' in source*</sub> | <sub>*See below in the master process section for the other version of this*</sub> | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/keys/upload(/(?P<device_id>[^/]+))?$</sub> |
@@ -83,9 +86,11 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`AccountDataServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account_data.py#L32) | `^/_matrix/client/(r0\|v3\|unstable)/.*/account_data` |
 | | | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/user/(?P<user_id>[^/]\*)/account_data/(?P<account_data_type>[^/]\*)</sub> |
 | | [`RoomAccountDataServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account_data.py#L78) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/user/(?P<user_id>[^/]\*)/rooms/(?P<room_id>[^/]\*)/account_data/(?P<account_data_type>[^/]\*)</sub> |
-| presence | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/presence/ |
+| presence | | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/presence/` |
+| | [`PresenceStatusRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/presence.py#L34) | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/presence/(?P<user_id>[^/]\*)/status</sub> |
 | receipts | | ^/_matrix/client/(r0\|v3\|unstable)/rooms/.\*/receipt |
-| | | ^/_matrix/client/(r0\|v3\|unstable)/rooms/.\*/read_markers |
+| | [`ReadMarkerRestServlet`]() | `^/_matrix/client/(r0\|v3\|unstable)/rooms/.*/read_markers` |
+| | | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/read_markers$</sub> |
 | to_device | | ^/_matrix/client/(r0\|v3\|unstable)/sendToDevice/ |
 | typing | [`RoomTypingRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1079) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/typing` |
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/typing/(?P<user_id>[^/]\*)$</sub> |
@@ -112,7 +117,7 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | <sub>*This was labelled in comments as 'no workers'*</sub> | [`RoomForgetRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L895) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/forget`
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/forget</sub> |
 | | [`TimestampLookupRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1243) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable\|.*)/rooms/.*/timestamp_to_event$`
-| | *<sub>Note: only 'unstable/org.matrix.msc3030' is described in source</sub>* | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable\|.*)/rooms/(?P<room_id>[^/]*)/timestamp_to_event$</sub> |
+| | *<sub>Note: only 'unstable/org.matrix.msc3030' is described in source</sub>* | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable\|.\*)/rooms/(?P<room_id>[^/]\*)/timestamp_to_event$</sub> |
 | | [`RoomSummaryRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1334) | `^/_matrix/client/unstable/im.nheko.summary/rooms/.*/summary$` |
 | | | ⬆️ <sub>^/_matrix/client/unstable/im.nheko.summary/rooms/(?P<room_identifier>[^/]\*)/summary$</sub> |
 | | [`RefreshTokenServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login.py#L538) | `^/_matrix/client/v1/refresh$` |
@@ -138,9 +143,9 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`ClientDirectoryServer`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/directory.py#L46)| ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/directory/room/(?P<room_alias>[^/]\*)$</sub> |
 | | [`ClientDirectoryListServer`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/directory.py#L128) | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/directory/list/room/(?P<room_id>[^/]\*)$</sub> |
 | | [`ClientAppserviceDirectoryListServer`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/directory.py#L161) | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/directory/list/appservice/(?P<network_id>[^/]\*)/(?P<room_id>[^/]\*)$</sub> |
-| | | `^/_matrix/client/(r0\|v3\|unstable)/user/.*/filter` |
+| | [`CreateFilterRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/filter.py#L70) | `^/_matrix/client/(r0\|v3\|unstable)/user/.*/filter` |
+| | | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/user/(?P<user_id>[^/]\*)/filter$</sub> |
 | | [`GetFilterRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/filter.py#L32) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/user/(?P<user_id>[^/]\*)/filter/(?P<filter_id>[^/]\*)</sub> |
-| | [`CreateFilterRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/filter.py#L70) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/user/(?P<user_id>[^/]\*)/filter</sub> |
 | <sub>*This is the master process version. See above at 'frontend_proxy' for the other implementation used for workers*</sub>| [`KeyUploadServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/keys.py#L40) | `^/_matrix/client/(r0\|v3\|unstable)/keys/upload(/(?P<device_id>[^/]+))?$` |
 | | [`KeyQueryServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/keys.py#L118) | `^/_matrix/client/(r0\|v3\|unstable)/keys/query$` |
 | | [`KeyChangesServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/keys.py#L185) | `^/_matrix/client/(r0\|v3\|unstable)/keys/changes$` |
@@ -152,8 +157,14 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`LogoutRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/logout.py#L30) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/logout$` |
 | | [`LogoutAllRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/logout.py#L55) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/logout/all$` |
 | | [`UserMutualRoomsServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/mutual_rooms.py#L31) | `^/_matrix/client/unstable/uk.half-shot.msc2666/user/mutual_rooms/(?P<user_id>[^/]*)` |
+| | [`NotificationsServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/notifications.py#L36) | `^/_matrix/client/(r0\|v3\|unstable)/notifications$` |
+| <sub>*Appears to be part of SSO, but not listed in docs*</sub> | [`IdTokenServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/openid.py#L33) | `^/_matrix/client/(r0\|v3\|unstable)/user/(?P<user_id>[^/]*)/openid/request_token` |
+| | [`PasswordPolicyServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/password_policy.py#L32) | `^/_matrix/client/(r0\|v3\|unstable)/password_policy$` |
+| <sub>*Only GET requests can be serviced by workers*</sub> | [`PushRuleRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/push_rule.py#L41) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/(?P<path>pushrules/.*)$` |
+| | [`PushersRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/pusher.py#L38) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/pushers$` |
+| | [`PushersSetRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/pusher.py#L67) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/pushers/set$` |
+| | [`LegacyPushersRemoveRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/pusher.py#L151) | `^/_matrix/client/unstable/pushers/remove$` |
+
 | | [``]() | `` |
-| | [``]() | `` |
-| | [``]() | `` |
-| | [``]() | `` |
-| | [``]() | `` |
+| | [``]() | ⬆️ <sub></sub> |
+| | [``]() | ⬆️ <sub></sub> |
