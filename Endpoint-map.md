@@ -2,13 +2,20 @@
 
 | worker | Servlet | Endpoint |
 | --- | --- | --- |
-| user_dir | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/user_directory/search$ |
-| media_repository | | ^/_matrix/media/ |
-| | | ^/_synapse/admin/v1/purge_media_cache$ |
-| | | ^/_synapse/admin/v1/room/.\*/media.*$ |
-| | | ^/_synapse/admin/v1/user/.\*/media.*$ |
-| | | ^/_synapse/admin/v1/media/.\*$ |
-| | | ^/_synapse/admin/v1/quarantine_media/.\*$ |
+| user_dir | [`UserDirectorySearchRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/user_directory.py#L32) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/user_directory/search$` |
+| media_repository | [`MediaRepositoryResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/media/v1/media_repository.py#L1049) | `^/_matrix/media/` |
+| | [`PurgeMediaCacheRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L214) | `^/_synapse/admin/v1/purge_media_cache$` |
+| | [`ListMediaInRoom`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L195) | `^/_synapse/admin/v1/room/.*/media.*$` |
+| | [`QuarantineMediaInRoom`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L38) | ⬆️ <sub>^/_synapse/admin/v1/room/.\*/media/quarantine$</sub> |
+| | | <sub>*Replaces: ^/_synapse/admin/v1/quarantine_media/.\*$*</sub> |
+| | [`UserMediaRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L332)| `^/_synapse/admin/v1/user/.*/media.*$` |
+| | [`QuarantineMediaByUser`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L69) | ⬆️  <sub>^/_synapse/admin/v1/user/.\*/media/quarantine$</sub> |
+| | [`DeleteMediaByID`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L246) | `^/_synapse/admin/v1/media/.*$` |
+| | [`DeleteMediaByDateSize`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L276) | ⬆️ <sub>^/_synapse/admin/v1/media/.\*/delete$</sub> |
+| | [`QuarantineMediaByID`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L96) | ⬆️ <sub>^/_synapse/admin/v1/media/quarantine/.\*$</sub> |
+| | [`UnquarantineMediaByID`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L125) | ⬆️ <sub>^/_synapse/admin/v1/media/unquarantine/.\*$</sub> |
+| | [`ProtectMediaByID`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L151) | ⬆️ <sub>^/_synapse/admin/v1/media/protect/.\*$</sub> |
+| | [`UnprotectMediaByID`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L173) | ⬆️ <sub>^/_synapse/admin/v1/media/unprotect/.\*$</sub> |
 | synchrotron | | ^/_matrix/client/(v2_alpha\|r0\|v3)/sync$ |
 | | | ^/_matrix/client/(api/v1\|v2_alpha\|r0\|v3)/events$ |
 | | | ^/_matrix/client/(api/v1\|r0\|v3)/initialSync$ |
