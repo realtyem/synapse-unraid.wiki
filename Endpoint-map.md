@@ -1,6 +1,7 @@
-## Endpoint map
+## Endpoint map to Servlet or Resource
+Additional endpoint bits are for potential load-balancing in reverse-proxy, usually(but not always) marked with ⬆️.
 
-| worker | Servlet | Endpoint |
+| Worker(*or notes*) | Servlet | Endpoint |
 | --- | --- | --- |
 | user_dir | [`UserDirectorySearchRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/user_directory.py#L32) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/user_directory/search$` |
 | media_repository | [`MediaRepositoryResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/media/v1/media_repository.py#L1049) | `^/_matrix/media/` |
@@ -41,14 +42,20 @@
 | | [`ThreadsServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/relations.py#L84) | `^/_matrix/client/v1/rooms/.*/threads$` |
 | | | ⬆️ <sub>^/_matrix/client/v1/rooms/(?P<room_id>[^/]\*)/threads</sub> |
 | | [`LoginRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login.py#L73) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/login$` |
-| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/account/3pid$ |
+| <sub>*Note: no 'api/v1' in source*</sub> | [`ThreepidRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L569) | `^/_matrix/client/(r0\|v3\|unstable)/account/3pid$` |
+| | | <sub>* Are these(3pid) all deprecated or just this one? See comment [here](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L587)*</sub>
 | <sub>*Note: no 'api/v1' in source*</sub> | [`EmailThreepidRequestTokenRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L322) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/account/3pid/email/requestToken$</sub> |
 | <sub>*Note: no 'api/v1' in source*</sub> | [`MsisdnThreepidRequestTokenRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L399) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/account/3pid/msisdn/requestToken$</sub> |
-| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/account/whoami$ |
+| <sub>*Note: no 'api/v1' in source*</sub> | [`ThreepidAddRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L629) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/account/3pid/add$</sub> |
+| <sub>*Note: no 'api/v1' in source*</sub> | [`ThreepidBindRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L679) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/account/3pid/bind$</sub> |
+| <sub>*Note: no 'api/v1' in source*</sub> | [`ThreepidUnbindRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L707) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/account/3pid/unbind$</sub> |
+| <sub>*Note: no 'api/v1' in source*</sub> | [`ThreepidDeleteRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L742) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/account/3pid/delete$</sub> |
+| <sub>*Note: no 'api/v1' in source*</sub> | [`WhoamiRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L825) | `^/_matrix/client/(r0\|v3\|unstable)/account/whoami$` |
 | | | ^/_matrix/client/versions$ |
 | | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/voip/turnServer$ |
 | | | ^/_matrix/client/(r0\|v3\|unstable)/register$ |
-| | | ^/_matrix/client/(r0\|v3\|unstable)/auth/.\*/fallback/web$ |
+| | [`AuthRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/auth.py#L35) | `^/_matrix/client/(r0\|v3\|unstable)/auth/.*/fallback/web$` |
+| | | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/auth/(?P<stagetype>[\w\.]\*)/fallback/web</sub> |
 | | [`RoomMessageListRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L631) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/messages$` |
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/messages$</sub>
 | | [`RoomEventServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L741) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/event` |
@@ -71,7 +78,9 @@
 | | | ^/_matrix/client/(v1\|unstable/org.matrix.msc2716)/rooms/.\*/batch_send |
 | frontend_proxy | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/keys/upload |
 | account_data | | ^/_matrix/client/(r0\|v3\|unstable)/.\*/tags |
-| | | ^/_matrix/client/(r0\|v3\|unstable)/.\*/account_data |
+| | [`AccountDataServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account_data.py#L32) | `^/_matrix/client/(r0\|v3\|unstable)/.*/account_data` |
+| | | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/user/(?P<user_id>[^/]\*)/account_data/(?P<account_data_type>[^/]\*)</sub> |
+| | [`RoomAccountDataServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account_data.py#L78) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/user/(?P<user_id>[^/]\*)/rooms/(?P<room_id>[^/]\*)/account_data/(?P<account_data_type>[^/]\*)</sub> |
 | presence | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/presence/ |
 | receipts | | ^/_matrix/client/(r0\|v3\|unstable)/rooms/.\*/receipt |
 | | | ^/_matrix/client/(r0\|v3\|unstable)/rooms/.\*/read_markers |
@@ -98,7 +107,7 @@
 | | | ^/_matrix/key/v2/query |
 | federation_inbound | | ^/_matrix/federation/(v1\|v2)/send/ |
 | master | [`RoomCreateRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L140) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/createRoom` |
-| | [`RoomForgetRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L895) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/forget`
+| <sub>*This was labelled in comments as 'no workers'*</sub> | [`RoomForgetRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L895) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/forget`
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/forget</sub> |
 | | [`TimestampLookupRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1243) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable\|.*)/rooms/.*/timestamp_to_event$`
 | | *<sub>Note: only 'unstable/org.matrix.msc3030' is described in source</sub>* | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable\|.*)/rooms/(?P<room_id>[^/]*)/timestamp_to_event$</sub> |
@@ -113,6 +122,18 @@
 | <sub>*Note: no 'api/v1' in source*</sub> | [`PasswordRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L140) | `^/_matrix/client/(r0\|v3\|unstable)/account/password$` |
 | <sub>*Note: no 'api/v1' in source*</sub> | [`DeactivateAccountRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L276) | `^/_matrix/client/(r0\|v3\|unstable)/account/deactivate$` |
 | <sub>*Note: no 'api/v1', 'r0' or 'v3' in source*</sub> | [`AddThreepidEmailSubmitTokenServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L470) | `^/_matrix/client/unstable/add_threepid/email/submit_token$` |
+| <sub>*Note: no 'api/v1', 'r0' or 'v3' in source*</sub> | [`AddThreepidMsisdnSubmitTokenServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L528) | `^/_matrix/client/unstable/add_threepid/msisdn/submit_token$` |
+| <sub>*Note: no 'api/v1', 'r0' or 'v3' in source*</sub> | [`AccountStatusRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L849) | `^/_matrix/client/unstable/org.matrix.msc3720/account_status$` |
+| <sub>*Note: no 'api/v1' in source*</sub> | [`AccountValidityRenewServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account_validity.py#L33) | `^/_matrix/client/(r0\|v3\|unstable)/account_validity/renew$` |
+| | [`AccountValiditySendMailServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account_validity.py#L76) | `^/_matrix/client/(r0\|v3\|unstable)/account_validity/send_mail$` |
+| | [`CapabilitiesRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/capabilities.py#L32) | `^/_matrix/client/(r0\|v3\|unstable)/capabilities$` |
+| | [`DevicesRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/devices.py#L40) | `^/_matrix/client/(r0\|v3\|unstable)/devices$` |
+| | [`DeviceRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/devices.py#L121) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/devices/(?P<device_id>[^/]\*)$</sub> |
+| | [`DeleteDevicesRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/devices.py#L71) | `/delete_devices` |
+| | [`DehydratedDeviceServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/devices.py#L218) | `^/_matrix/client/unstable/org.matrix.msc2697.v2/dehydrated_device` |
+| | [`ClaimDehydratedDeviceServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/devices.py#L290) | `^/_matrix/client/unstable/org.matrix.msc2697.v2/dehydrated_device/claim` |
+| | [``]() | `` |
+| | [``]() | `` |
 | | [``]() | `` |
 | | [``]() | `` |
 | | [``]() | `` |
