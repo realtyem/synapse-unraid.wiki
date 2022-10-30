@@ -36,10 +36,14 @@
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/state/(?P<event_type>[^/]\*)/(?P<state_key>[^/]\*)$</sub> |
 | | [`RoomHierarchyRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1299) | `^/_matrix/client/v1/rooms/.*/hierarchy$` |
 | | | ⬆️ <sub>^/_matrix/client/v1/rooms/(?P<room_id>[^/]*)/hierarchy$"</sub> |
-| | | ^/_matrix/client/(v1\|unstable)/rooms/.\*/relations/ |
-| | | ^/_matrix/client/v1/rooms/.\*/threads$ |
-| | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/login$ |
+| | [`RelationPaginationServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/relations.py#L34) | `^/_matrix/client/(v1\|unstable)/rooms/.*/relations/` |
+| | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/relations/(?P<parent_id>[^/]\*)(/(?P<relation_type>[^/]\*)(/(?P<event_type>[^/]\*))?)?$</sub> |
+| | [`ThreadsServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/relations.py#L84) | `^/_matrix/client/v1/rooms/.*/threads$` |
+| | | ⬆️ <sub>^/_matrix/client/v1/rooms/(?P<room_id>[^/]\*)/threads</sub> |
+| | [`LoginRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login.py#L73) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/login$` |
 | | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/account/3pid$ |
+| <sub>*Note: no 'api/v1' in source*</sub> | [`EmailThreepidRequestTokenRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L322) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/account/3pid/email/requestToken$</sub> |
+| <sub>*Note: no 'api/v1' in source*</sub> | [`MsisdnThreepidRequestTokenRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L399) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/account/3pid/msisdn/requestToken$</sub> |
 | | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/account/whoami$ |
 | | | ^/_matrix/client/versions$ |
 | | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/voip/turnServer$ |
@@ -51,8 +55,8 @@
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/event/(?P<event_id>[^/]\*)$</sub> |
 | | [`JoinedRoomsRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1180) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/joined_rooms` |
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/joined_rooms$</sub> |
-| | [`RoomAliasListServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1136) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable/.*)/rooms/.*/aliases` |
-| | <sup>*Note: no 'api/v1' applied in source*</sup> | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable/.\*)/rooms/(?P<room_id>[^/]\*)/aliases$</sub> |
+| <sup>*Note: no 'api/v1' in source*</sup> | [`RoomAliasListServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1136) | `^/_matrix/client/(r0\|v3\|unstable/.*)/rooms/.*/aliases` |
+| | | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable/.\*)/rooms/(?P<room_id>[^/]\*)/aliases$</sub> |
 | | [`SearchRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1161) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/search` |
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/search$</sub> |
 | event_creator | [`RoomRedactEventRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1027) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/redact` |
@@ -96,7 +100,22 @@
 | master | [`RoomCreateRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L140) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/createRoom` |
 | | [`RoomForgetRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L895) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/forget`
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/forget</sub> |
-| | [`TimestampLookupRestServlet`]() | `^/_matrix/client/(api/v1\|r0\|v3\|unstable\|.*)/rooms/.*/timestamp_to_event$`
+| | [`TimestampLookupRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1243) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable\|.*)/rooms/.*/timestamp_to_event$`
 | | *<sub>Note: only 'unstable/org.matrix.msc3030' is described in source</sub>* | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable\|.*)/rooms/(?P<room_id>[^/]*)/timestamp_to_event$</sub> |
 | | [`RoomSummaryRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1334) | `^/_matrix/client/unstable/im.nheko.summary/rooms/.*/summary$` |
 | | | ⬆️ <sub>^/_matrix/client/unstable/im.nheko.summary/rooms/(?P<room_identifier>[^/]\*)/summary$</sub> |
+| | [`RefreshTokenServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login.py#L538) | `^/_matrix/client/v1/refresh$` |
+| | [`SsoRedirectServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login.py#L585) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/login/(cas\|sso)/redirect$` |
+| | <sub>*check this*</sub> | ⬆️ <sub>^/_matrix/client/(r0\|v3)/login/sso/redirect/(?P<idp_id>[A-Za-z0-9_.~-]+)$</sub> |
+| | <sub>*and this, Patrick?*</sub>| ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/login/cas/redirect$</sub> |
+| | [`CasTicketServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login.py#L642) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/login/cas/ticket` |
+| <sub>*Note: no 'api/v1' in source*</sub> | [`EmailPasswordRequestTokenRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L66) | `^/_matrix/client/(r0\|v3\|unstable)/account/password/email/requestToken$` |
+| <sub>*Note: no 'api/v1' in source*</sub> | [`PasswordRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L140) | `^/_matrix/client/(r0\|v3\|unstable)/account/password$` |
+| <sub>*Note: no 'api/v1' in source*</sub> | [`DeactivateAccountRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L276) | `^/_matrix/client/(r0\|v3\|unstable)/account/deactivate$` |
+| <sub>*Note: no 'api/v1', 'r0' or 'v3' in source*</sub> | [`AddThreepidEmailSubmitTokenServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L470) | `^/_matrix/client/unstable/add_threepid/email/submit_token$` |
+| | [``]() | `` |
+| | [``]() | `` |
+| | [``]() | `` |
+| | [``]() | `` |
+| | [``]() | `` |
+| | [``]() | `` |
