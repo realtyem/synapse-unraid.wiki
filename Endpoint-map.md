@@ -76,7 +76,8 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/join/(?P<room_id>[^/]\*)</sub>
 | | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/profile/ |
 | | | ^/_matrix/client/(v1\|unstable/org.matrix.msc2716)/rooms/.\*/batch_send |
-| frontend_proxy | | ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/keys/upload |
+| frontend_proxy | [`KeyUploadServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/app/generic_worker.py#L132) | `^/_matrix/client/(r0\|v3\|unstable)/keys/upload` |
+| <sub>*Note: no 'api/v1' in source*</sub> | <sub>*See below in the master process section for the other version of this*</sub> | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/keys/upload(/(?P<device_id>[^/]+))?$</sub> |
 | account_data | | ^/_matrix/client/(r0\|v3\|unstable)/.\*/tags |
 | | [`AccountDataServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account_data.py#L32) | `^/_matrix/client/(r0\|v3\|unstable)/.*/account_data` |
 | | | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/user/(?P<user_id>[^/]\*)/account_data/(?P<account_data_type>[^/]\*)</sub> |
@@ -132,9 +133,19 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`DeleteDevicesRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/devices.py#L71) | `/delete_devices` |
 | | [`DehydratedDeviceServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/devices.py#L218) | `^/_matrix/client/unstable/org.matrix.msc2697.v2/dehydrated_device` |
 | | [`ClaimDehydratedDeviceServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/devices.py#L290) | `^/_matrix/client/unstable/org.matrix.msc2697.v2/dehydrated_device/claim` |
-| | [``]() | `` |
-| | [``]() | `` |
-| | [``]() | `` |
+| | | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/directory/room$` |
+| | [`ClientDirectoryServer`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/directory.py#L46)| ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/directory/room/(?P<room_alias>[^/]\*)$</sub> |
+| | [`ClientDirectoryListServer`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/directory.py#L128) | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/directory/list/room/(?P<room_id>[^/]\*)$</sub> |
+| | [`ClientAppserviceDirectoryListServer`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/directory.py#L161) | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/directory/list/appservice/(?P<network_id>[^/]\*)/(?P<room_id>[^/]\*)$</sub> |
+| | | `^/_matrix/client/(r0\|v3\|unstable)/user/.*/filter` |
+| | [`GetFilterRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/filter.py#L32) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/user/(?P<user_id>[^/]\*)/filter/(?P<filter_id>[^/]\*)</sub> |
+| | [`CreateFilterRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/filter.py#L70) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/user/(?P<user_id>[^/]\*)/filter</sub> |
+| <sub>*This is the master process version. See above at 'frontend_proxy' for the other implementation used for workers*</sub>| [`KeyUploadServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/keys.py#L40) | `^/_matrix/client/(r0\|v3\|unstable)/keys/upload(/(?P<device_id>[^/]+))?$` |
+| | [`KeyQueryServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/keys.py#L118) | `^/_matrix/client/(r0\|v3\|unstable)/keys/query$` |
+| | [`KeyChangesServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/keys.py#L185) | `^/_matrix/client/(r0\|v3\|unstable)/keys/changes$` |
+| | [`OneTimeKeyServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/keys.py#L225) | `^/_matrix/client/(r0\|v3\|unstable)/keys/claim$` |
+| | [`SigningKeyUploadServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/keys.py#L259) | `^/_matrix/client/(v3\|unstable)/keys/device_signing/upload$` |
+| | [`SignaturesUploadServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/keys.py#L297) | `^/_matrix/client/(r0\|v3\|unstable)/keys/signatures/upload$` |
 | | [``]() | `` |
 | | [``]() | `` |
 | | [``]() | `` |
