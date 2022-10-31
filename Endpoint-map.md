@@ -118,7 +118,8 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | | ^/_matrix/federation/(v1\|v2)/exchange_third_party_invite/ |
 | | | ^/_matrix/federation/(v1\|v2)/user/devices/ |
 | | | ^/_matrix/federation/(v1\|v2)/get_groups_publicised$ |
-| | | ^/_matrix/key/v2/query |
+| | [`RemoteKey`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/key/v2/remote_key_resource.py#L40) | `^/_matrix/key/v2/query` |
+| | | ⬆️ <sub>^/_matrix/key/v2/query/(?P<server>[^/]\*)(/(?P<key_id>[^/]\*))?$</sub> |
 | federation_inbound | | ^/_matrix/federation/(v1\|v2)/send/ |
 | master | [`RoomCreateRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L140) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/createRoom` |
 | <sub>*This was labelled in comments as 'no workers'*</sub> | [`RoomForgetRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L895) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/forget`
@@ -186,8 +187,7 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`ThirdPartyUserServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/thirdparty.py#L71) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/thirdparty/user(/(?P<protocol>[^/]+))?$</sub> |
 | | [`ThirdPartyLocationServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/thirdparty.py#L95) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/thirdparty/location(/(?P<protocol>[^/]+))?$</sub> |
 | <sub>*This seems to always return a 403, is this deprecated?*</sub> | [`TokenRefreshRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/tokenrefresh.py#L29) | `^/_matrix/client/(r0\|v3\|unstable)/tokenrefresh` |
-
-| | [``]() | `` |
+| | [`LocalKey`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/key/v2/local_key_resource.py#L33) | `^/_matrix/key/v2/server(/(?P<key_id>[^/]*))?$` |
 | | [``]() | `` |
 | | [``]() | `` |
 | | [``]() | `` |
