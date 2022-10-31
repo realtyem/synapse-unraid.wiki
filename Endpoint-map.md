@@ -24,9 +24,8 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`RoomInitialSyncRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L719) | *Deprecated:  `^/_matrix/client/(api/v1\|r0\|v3)/rooms/[^/]+/initialSync$`* |
 | | <sub>*Note: see [`source`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1403)*</sub> | ⬆️ <sub>Deprecated: ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]*)/initialSync$</sub> |
 | client_reader | [`PublicRoomListRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L437) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/publicRooms$` |
-| | [`JoinedRoomMemberListRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L610) | *Deprecated: `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/joined_members$`* |
-| | | *Deprecated: ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/joined_members$</sub>* |
-| | | Use: /members?membership=join? instead |
+| | [`JoinedRoomMemberListRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L610) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/joined_members$` |
+| | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/joined_members$</sub> |
 | | [`RoomEventContextServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L831) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/context/.*$` |
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/context/(?P<event_id>[^/]\*)$</sub> |
 | | [`RoomMemberListRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L555) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/members$` |
