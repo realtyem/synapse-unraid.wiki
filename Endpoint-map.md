@@ -216,6 +216,7 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`UnsubscribeResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/unsubscribe.py#L26) | `/_synapse/client/unsubscribe` |
 | | [`OIDCResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/oidc/__init__.py#L28) | `/_synapse/client/oidc` |
 | | [`OIDCCallbackResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/oidc/callback_resource.py#L27) | `/_synapse/client/oidc/callback` |
+| | [`OIDCBackchannelLogoutResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/oidc/backchannel_logout_resource.py#L27) | `/_synapse/client/oidc/backchannel_logout` |
 | | [`SAML2Resource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/saml2/__init__.py#L29) | `/_synapse/client/saml2` |
 | | [`SAML2MetadataResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/saml2/metadata_resource.py#L26) | `/_synapse/client/saml2/metadata.xml` |
 | | [`SAML2ResponseResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/saml2/response_resource.py#L27) | `/_synapse/client/saml2/authn_response` |
