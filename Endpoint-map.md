@@ -17,9 +17,9 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`UnquarantineMediaByID`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L125) | ⬆️ <sub>^/_synapse/admin/v1/media/unquarantine/.\*$</sub> |
 | | [`ProtectMediaByID`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L151) | ⬆️ <sub>^/_synapse/admin/v1/media/protect/.\*$</sub> |
 | | [`UnprotectMediaByID`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/admin/media.py#L173) | ⬆️ <sub>^/_synapse/admin/v1/media/unprotect/.\*$</sub> |
-| synchrotron | [`SyncRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/sync.py#L52)| `^/_matrix/client/(v2_alpha\|r0\|v3)/sync$` |
-| | [`EventStreamRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/events.py#L33)| `^/_matrix/client/(api/v1\|v2_alpha\|r0\|v3)/events$` |
-| | [`EventRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/events.py#L78) | ⬆️ <sub>^/_matrix/client/(api/v1\|v2_alpha\|r0\|v3)/events/(?P<event_id>[^/]*)$</sub> |
+| synchrotron | [`SyncRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/sync.py#L52)| `^/_matrix/client/(r0\|v3\|unstable)/sync$` |
+| | [`EventStreamRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/events.py#L33)| `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/events$` |
+| | [`EventRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/events.py#L78) | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/events/(?P<event_id>[^/]*)$</sub> |
 | | [`InitialSyncRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/initial_sync.py#L29) | `^/_matrix/client/(api/v1\|r0\|v3)/initialSync$` |
 | | [`RoomInitialSyncRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L719) | *Deprecated:  `^/_matrix/client/(api/v1\|r0\|v3)/rooms/[^/]+/initialSync$`* |
 | | <sub>*Note: see [`source`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1403)*</sub> | ⬆️ <sub>Deprecated: ^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]*)/initialSync$</sub> |
@@ -44,7 +44,7 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`LoginRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login.py#L73) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/login$` |
 | | [`LoginTokenRequestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login_token_request.py#L30) | ⬆️ <sub>^/_matrix/client/unstable/org.matrix.msc3882/login/token$</sub> |
 | <sub>*Note: no 'api/v1' in source*</sub> | [`ThreepidRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L569) | `^/_matrix/client/(r0\|v3\|unstable)/account/3pid$` |
-| | | <sub>* Are these(3pid) all deprecated or just this one? See comment [here](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L587)*</sub>
+| | <sub>* Are these(3pid) all deprecated or just this one? See comment [here](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L587)*</sub> | |
 | <sub>*Note: no 'api/v1' in source*</sub> | [`EmailThreepidRequestTokenRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L322) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/account/3pid/email/requestToken$</sub> |
 | <sub>*Note: no 'api/v1' in source*</sub> | [`MsisdnThreepidRequestTokenRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L399) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/account/3pid/msisdn/requestToken$</sub> |
 | <sub>*Note: no 'api/v1' in source*</sub> | [`ThreepidAddRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/account.py#L629) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/account/3pid/add$</sub> |
@@ -186,3 +186,10 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`ThirdPartyUserServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/thirdparty.py#L71) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/thirdparty/user(/(?P<protocol>[^/]+))?$</sub> |
 | | [`ThirdPartyLocationServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/thirdparty.py#L95) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/thirdparty/location(/(?P<protocol>[^/]+))?$</sub> |
 | <sub>*This seems to always return a 403, is this deprecated?*</sub> | [`TokenRefreshRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/tokenrefresh.py#L29) | `^/_matrix/client/(r0\|v3\|unstable)/tokenrefresh` |
+
+| | [``]() | `` |
+| | [``]() | `` |
+| | [``]() | `` |
+| | [``]() | `` |
+| | [``]() | ⬆️ <sub></sub> |
+| | [``]() | ⬆️ <sub></sub> |
