@@ -101,26 +101,47 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/sendToDevice/(?P<message_type>[^/]\*)/(?P<txn_id>[^/]\*)$</sub> |
 | typing | [`RoomTypingRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1079) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/typing` |
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/typing/(?P<user_id>[^/]\*)$</sub> |
-| federation_reader | | ^/_matrix/federation/(v1\|v2)/event/ |
-| | | ^/_matrix/federation/(v1\|v2)/state/ |
-| | | ^/_matrix/federation/(v1\|v2)/state_ids/ |
-| | | ^/_matrix/federation/(v1\|v2)/backfill/ |
-| | | ^/_matrix/federation/(v1\|v2)/get_missing_events/ |
-| | | ^/_matrix/federation/(v1\|v2)/publicRooms |
-| | | ^/_matrix/federation/(v1\|v2)/query/ |
-| | | ^/_matrix/federation/(v1\|v2)/make_join/ |
-| | | ^/_matrix/federation/(v1\|v2)/make_leave/ |
-| | | ^/_matrix/federation/(v1\|v2)/send_join/ |
-| | | ^/_matrix/federation/(v1\|v2)/send_leave/ |
-| | | ^/_matrix/federation/(v1\|v2)/invite/ |
-| | | ^/_matrix/federation/(v1\|v2)/query_auth/ |
-| | | ^/_matrix/federation/(v1\|v2)/event_auth/ |
-| | | ^/_matrix/federation/(v1\|v2)/exchange_third_party_invite/ |
-| | | ^/_matrix/federation/(v1\|v2)/user/devices/ |
-| | | ^/_matrix/federation/(v1\|v2)/get_groups_publicised$ |
+| federation_reader | [`FederationEventServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L139) | `^/_matrix/federation/(v1\|v2)/event/` |
+| <sub>*Note: most of these are 'v1' by default in source. Exceptions will be noted.*</sub> | | ⬆️ <sub>^/_matrix/federation/v1/event/(?P<event_id>[^/]\*)/?$</sub> |
+| | [`FederationStateV1Servlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L153) | `^/_matrix/federation/(v1\|v2)/state/` |
+| | | ⬆️ <sub>^/_matrix/federation/v1/state/(?P<room_id>[^/]\*)/?$</sub> |
+| | [`FederationStateIdsServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L171) | `^/_matrix/federation/(v1\|v2)/state_ids/` |
+| | | ⬆️ <sub>^/_matrix/federation/v1/state_ids/(?P<room_id>[^/]\*)/?$</sub> |
+| | [`FederationBackfillServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L188) | `^/_matrix/federation/(v1\|v2)/backfill/` |
+| | | ⬆️ <sub>^/_matrix/federation/v1/backfill/(?P<room_id>[^/]\*)/?$</sub> |
+| | [``]() | ^/_matrix/federation/(v1\|v2)/get_missing_events/ |
+| | | ⬆️ <sub></sub> |
+| | [``]() | ^/_matrix/federation/(v1\|v2)/publicRooms |
+| | | ⬆️ <sub></sub> |
+| | [`FederationQueryServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L247) | `^/_matrix/federation/(v1\|v2)/query/` |
+| | | ⬆️ <sub>^/_matrix/federation/v1/query/(?P<query_type>[^/]\*)$</sub> |
+| | [`FederationMakeJoinServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L263) | `^/_matrix/federation/(v1\|v2)/make_join/` |
+| | | ⬆️ <sub>^/_matrix/federation/v1/make_join/(?P<room_id>[^/]\*)/(?P<user_id>[^/]\*)$</sub> |
+| | [`FederationMakeLeaveServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L298) | `^/_matrix/federation/(v1\|v2)/make_leave/` |
+| | | ⬆️ <sub>^/_matrix/federation/v1/make_leave/(?P<room_id>[^/]\*)/(?P<user_id>[^/]\*)$</sub> |
+| | [`FederationV1SendJoinServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L396) | `^/_matrix/federation/(v1\|v2)/send_join/` |
+| | | ⬆️ <sub>^/_matrix/federation/v1/send_join/(?P<room_id>[^/]\*)/(?P<event_id>[^/]\*)$</sub> |
+| <sub>*Note: appears to be part of MSC3706, and needs a flag to enable 'partial join'.*</sub> | [`FederationV2SendJoinServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L413) | ⬆️ <sub>^/_matrix/federation/v2/send_join/(?P<room_id>[^/]\*)/(?P<event_id>[^/]\*)$</sub> |
+| | [`FederationV1SendLeaveServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L313) | `^/_matrix/federation/(v1\|v2)/send_leave/` |
+| | | ⬆️ <sub>^/_matrix/federation/v1/send_leave/(?P<room_id>[^/]\*)/(?P<event_id>[^/]\*)$</sub> |
+| <sub>*Only difference between 'v1' and 'v2' was the return result.*</sub> | [`FederationV2SendLeaveServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L328) | ⬆️ <sub>^/_matrix/federation/v2/send_leave/(?P<room_id>[^/]\*)/(?P<event_id>[^/]\*)$</sub> |
+| | [`FederationV1InviteServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L450) | `^/_matrix/federation/(v1\|v2)/invite/` |
+| | | ⬆️ <sub>^/_matrix/federation/v1/invite/(?P<room_id>[^/]\*)/(?P<event_id>[^/]\*)$</sub> |
+| <sub>*Based on comments in code, I think 'v1' is deprecated.*</sub> | [`FederationV2InviteServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L474) | ⬆️ <sub>^/_matrix/federation/v2/invite/(?P<room_id>[^/]\*)/(?P<event_id>[^/]\*)$</sub> |
+| | [``]() | ^/_matrix/federation/(v1\|v2)/query_auth/ |
+| | | ⬆️ <sub></sub> |
+| | [`FederationEventAuthServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L382) | `^/_matrix/federation/(v1\|v2)/event_auth/` |
+| | | ⬆️ <sub>^/_matrix/federation/v1/event_auth/(?P<room_id>[^/]\*)/(?P<event_id>[^/]\*)$</sub> |
+| | [``]() | ^/_matrix/federation/(v1\|v2)/exchange_third_party_invite/ |
+| | | ⬆️ <sub></sub> |
+| | [``]() | ^/_matrix/federation/(v1\|v2)/user/devices/ |
+| | | ⬆️ <sub></sub> |
+| | [``]() | ^/_matrix/federation/(v1\|v2)/get_groups_publicised$ |
+| | | ⬆️ <sub></sub> |
 | | [`RemoteKey`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/key/v2/remote_key_resource.py#L40) | `^/_matrix/key/v2/query` |
 | | | ⬆️ <sub>^/_matrix/key/v2/query/(?P<server>[^/]\*)(/(?P<key_id>[^/]\*))?$</sub> |
-| federation_inbound | | ^/_matrix/federation/(v1\|v2)/send/ |
+| federation_inbound | [`FederationSendServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L71) | `^/_matrix/federation/(v1\|v2)/send/` |
+| <sub>*Note: this is only 'v1' in source*</sub> | | ⬆️ <sub>^/_matrix/federation/v1/send/(?P<transaction_id>[^/]\*)/?$</sub> |
 | master | [`RoomCreateRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L140) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/createRoom` |
 | <sub>*This was labelled in comments as 'no workers'*</sub> | [`RoomForgetRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L895) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/.*/forget`
 | | | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/rooms/(?P<room_id>[^/]\*)/forget</sub> |
@@ -188,8 +209,33 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | [`ThirdPartyLocationServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/thirdparty.py#L95) | ⬆️ <sub>^/_matrix/client/(r0\|v3\|unstable)/thirdparty/location(/(?P<protocol>[^/]+))?$</sub> |
 | <sub>*This seems to always return a 403, is this deprecated?*</sub> | [`TokenRefreshRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/tokenrefresh.py#L29) | `^/_matrix/client/(r0\|v3\|unstable)/tokenrefresh` |
 | | [`LocalKey`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/key/v2/local_key_resource.py#L33) | `^/_matrix/key/v2/server(/(?P<key_id>[^/]*))?$` |
+| | [`PickIdpResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/pick_idp.py#L31) | `/_synapse/client/pick_idp` |
+| | [`pick_username_resource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/pick_username.py#L39) | `/_synapse/client/pick_username` |
+| | [`AvailabilityCheckResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/pick_username.py#L56) | `/_synapse/client/pick_username/account_details` |
+| | [`AccountDetailsResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/pick_username.py#L72) | `/_synapse/client/pick_username/check` |
+| | [`NewUserConsentResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/new_user_consent.py#L33) | `/_synapse/client/new_user_consent` |
+| | [`SsoRegisterResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/sso_register.py#L30) | `/_synapse/client/sso_register` |
+| | [`UnsubscribeResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/unsubscribe.py#L26) | `/_synapse/client/unsubscribe` |
+| | [`OIDCResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/oidc/__init__.py#L28) | `/_synapse/client/oidc` |
+| | [`OIDCCallbackResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/oidc/callback_resource.py#L27) | `/_synapse/client/oidc/callback` |
+| | [`SAML2Resource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/saml2/__init__.py#L29) | `/_synapse/client/saml2` |
+| | [`SAML2MetadataResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/saml2/metadata_resource.py#L26) | `/_synapse/client/saml2/metadata.xml` |
+| | [`SAML2ResponseResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/saml2/response_resource.py#L27) | `/_synapse/client/saml2/authn_response` |
+| <sub>*Gets mounted directly by homeserver.py@[L210](https://github.com/matrix-org/synapse/blob/develop/synapse/app/homeserver.py#L210)*</sub> | [`PasswordResetSubmitTokenResource`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/synapse/client/password_reset.py#L30) | `/_synapse/client/password_reset/email/submit_token` |
+| | [`FederationTimestampLookupServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L207) | `^/_matrix/federation/unstable/org.matrix.msc3030/timestamp_to_event/` |
+| <sub>*Not worker ready*</sub> | | ⬆️ <sub>^/_matrix/federation/unstable/org.matrix.msc3030/timestamp_to_event/(?P<room_id>[^/]\*)/?$</sub> |
+| | [`FederationMakeKnockServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L345) | `^/_matrix/federation/v1/make_knock/` |
+| <sub>*Note: not in docs*</sub> | | ⬆️ <sub>^/_matrix/federation/v1/make_knock/(?P<room_id>[^/]\*)/(?P<user_id>[^/]\*)$</sub> |
+| | [`FederationV1SendKnockServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/federation/transport/server/federation.py#L367) | `^/_matrix/federation/v1/send_knock/` |
+| <sub>*Note: not in docs*</sub> | | ⬆️ <sub>^/_matrix/federation/v1/send_knock/(?P<room_id>[^/]\*)/(?P<event_id>[^/]\*)$</sub> |
+
 | | [``]() | `` |
 | | [``]() | `` |
 | | [``]() | `` |
+| | [``]() | `` |
+
+| | [``]() | ⬆️ <sub></sub> |
+| | [``]() | ⬆️ <sub></sub> |
+| | [``]() | ⬆️ <sub></sub> |
 | | [``]() | ⬆️ <sub></sub> |
 | | [``]() | ⬆️ <sub></sub> |
