@@ -147,7 +147,7 @@ Additional endpoint bits are for potential load-balancing in reverse-proxy, usua
 | | *<sub>Note: only 'unstable/org.matrix.msc3030' is described in source</sub>* | ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable\|.\*)/rooms/(?P<room_id>[^/]\*)/timestamp_to_event$</sub> |
 | | [`RoomSummaryRestServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/room.py#L1334) | `^/_matrix/client/unstable/im.nheko.summary/rooms/.*/summary$` |
 | | | ⬆️ <sub>^/_matrix/client/unstable/im.nheko.summary/rooms/(?P<room_identifier>[^/]\*)/summary$</sub> |
-| | [`RefreshTokenServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login.py#L538) | `^/_matrix/client/v1/refresh$` |
+| | [`RefreshTokenServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login.py#L538) | `^/_matrix/client/(r0\|v3)/refresh$` |
 | | [`SsoRedirectServlet`](https://github.com/matrix-org/synapse/blob/develop/synapse/rest/client/login.py#L585) | `^/_matrix/client/(api/v1\|r0\|v3\|unstable)/login/(cas\|sso)/redirect$` |
 | | <sub>*check this*</sub> | ⬆️ <sub>^/_matrix/client/(r0\|v3)/login/sso/redirect/(?P<idp_id>[A-Za-z0-9_.~-]+)$</sub> |
 | | <sub>*and this, Patrick?*</sub>| ⬆️ <sub>^/_matrix/client/(api/v1\|r0\|v3\|unstable)/login/cas/redirect$</sub> |
